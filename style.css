@@ -1,0 +1,689 @@
+/* --- CSS VARIABLES & RESET --- */
+:root {
+    --primary-blue: #0A58CA; /* Matching the vibrant blue */
+    --dark-blue: #0B2545; /* For the dark cards */
+    --text-dark: #1A1A1A;
+    --text-gray: #555555;
+    --bg-light: #F8F9FA;
+    --white: #FFFFFF;
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 !important; /* This is the magic line that kills the white gap */
+    padding: 0 !important;
+    width: 100%;
+    overflow-x: hidden; /* Prevents horizontal scrolling */
+    font-family: var(--font-main);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+/* --- FORCE FULL-BLEED BACKGROUNDS --- */
+.hero, 
+.why-opexa,
+.roadmap-section, 
+.ladder-section, 
+.community-section, 
+.site-footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
+}
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- UTILITIES --- */
+.text-center { text-align: center; }
+.italic { font-style: italic; }
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-block;
+    transition: background 0.3s;
+}
+.btn-primary:hover { background-color: #084298; color: var(--white); }
+
+.btn-large {
+    background-color: var(--white);
+    color: var(--primary-blue);
+    padding: 14px 28px;
+    font-size: 1.1rem;
+}
+.btn-large:hover { background-color: #f0f0f0; }
+
+.btn-outline {
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    font-weight: 500;
+}
+
+.badge {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 5px;
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-login { font-weight: 600; }
+.nav-buttons .btn-primary {
+    background-color: var(--white);
+    color: var(--primary-blue);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px; /* This cleanly applies 32px to all four sides */
+    background-color: var(--primary-blue);
+    color: var(--white);
+    min-height: 80vh;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 500px;
+    padding-bottom: 60px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Align to bottom so app mocks sit on edge */
+}
+/* --- HERO BOTTOM BANNER --- */
+.hero-banner-wrapper {
+    background-color: var(--primary-white); /* This makes it seamlessly blend with the hero section above it */
+    padding-bottom: 60px; /* Gives some breathing room before the white section starts */
+    width: 100%;
+}
+
+.hero-bottom-banner {
+    max-width: 1100px; /* Matches the width of your bento grid below */
+    margin: 0 auto; /* Centers it perfectly */
+    padding: 0 5%; /* Keeps it from touching the screen edges on mobile */
+}
+
+.hero-bottom-banner img {
+    width: 100%;
+    max-height: 250px; /* Prevents the image from becoming too tall */
+    object-fit: cover; /* Ensures the image fills the space nicely without stretching */
+    border-radius: 20px; /* Adds those rounded corners from the screenshot */
+}
+/* --- WHY OPEXA SECTION --- */
+.why-opexa {
+    padding: 80px 5%;
+    background-color: var(--bg-light);
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.section-header h3 {
+    font-size: 1.5rem;
+    color: var(--text-gray);
+    margin-bottom: 20px;
+}
+
+.section-header p {
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    color: var(--text-gray);
+}
+
+/* --- Bento Box Layout --- */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr); 
+    gap: 24px;
+    max-width: 1100px; 
+    margin: 40px auto;
+}
+
+.bento-card {
+    background-color: #f4f7f9; 
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden; 
+    min-height: 300px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Grid Spanning */
+.bento-card.wide { grid-column: span 8; flex-direction: row; }
+.bento-card.narrow { grid-column: span 4; }
+.bento-card.full { grid-column: span 12; flex-direction: row; align-items: center; }
+.bento-card.half { grid-column: span 6; }
+
+/* Card Content & Text */
+.card-content { z-index: 2; max-width: 60%; }
+.bento-card .tag { 
+    display: inline-block; 
+    border: 1px solid var(--primary-blue); 
+    color: var(--primary-blue); 
+    padding: 4px 12px; 
+    border-radius: 20px; 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    margin-bottom: 12px; 
+    background-color: transparent; 
+}
+.bento-card h4 { font-size: 1.25rem; color: var(--text-dark); margin: 0; font-weight: 600; }
+
+/* Image Positioning */
+.bento-card img { position: absolute; bottom: -10px; right: -10px; max-height: 85%; object-fit: contain; z-index: 1; }
+.bento-card.wide img { right: 30px; bottom: 0; max-height: 95%; }
+.bento-card.full img { right: 50px; bottom: 0; max-height: 120%; top: -10%; }
+.bento-card.narrow img, .bento-card.half img { right: auto; left: 50%; transform: translateX(-50%); bottom: 0; }
+
+/* --- DETAILED FEATURES --- */
+.detailed-features {
+    padding: 80px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.detailed-features > h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.detailed-features > .subtitle {
+    color: var(--text-gray);
+    max-width: 700px;
+    margin: 0 auto 60px auto;
+}
+
+.feature-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    margin-bottom: 100px;
+}
+
+.feature-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.feature-text { flex: 1; }
+.feature-image { flex: 1; }
+
+.tag {
+    display: inline-block;
+    border: 1px solid var(--primary-blue);
+    color: var(--primary-blue);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.feature-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.feature-text p {
+    color: var(--text-gray);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+/* --- Dual-Layer Image Stacking --- */
+
+/* ========================================= */
+/* 1. TWO-LAYER IMAGE STACKING (GROWTH)      */
+/* ========================================= */
+.image-stack {
+    position: relative; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 450px; 
+}
+.image-stack .bg-layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 120%; 
+    max-width: 600px; 
+    z-index: 0; 
+}
+.image-stack .fg-layer {
+    position: relative;
+    z-index: 1; 
+    width: 100%;
+    max-width: 320px; 
+    filter: drop-shadow(0px 15px 25px rgba(0, 0, 0, 0.1)); 
+}
+
+/* ========================================= */
+/* 2. ROADMAP (DARK) & LADDER (LIGHT) FIX    */
+/* ========================================= */
+.roadmap-section {
+    background-color: #041434; 
+    color: #ffffff;
+    padding: 80px 5%;
+    width: 100%;
+}
+.roadmap-section .feature-row {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+.roadmap-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+.roadmap-section .feature-text p {
+    color: #d1d5db; 
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+.roadmap-section .tag-white {
+    display: inline-block;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.ladder-section {
+    background-color: #ffffff; 
+    color: #1a1a1a;
+    padding: 80px 5%;
+    width: 100%;
+}
+.ladder-section .feature-row {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+/* --- CONFIDENT SECTION --- */
+.confident-section {
+    padding: 80px 5%;
+}
+
+.confident-section .section-header { margin-bottom: 50px; }
+
+.cards-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.dark-card {
+    background-color: var(--dark-blue);
+    color: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    flex: 1;
+}
+
+.dark-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.dark-card p {
+    opacity: 0.8;
+    margin-bottom: 30px;
+}
+
+.dark-card a {
+    font-weight: 600;
+}
+
+/* --- COMMUNITY SECTION --- */
+.community-section {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 80px 5% 0 5%;
+    text-align: center;
+}
+
+.community-content {
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+}
+
+.community-content h2 { font-size: 2.5rem; margin-bottom: 10px; }
+.community-content .subtitle { font-size: 1.2rem; margin-bottom: 20px; opacity: 0.9; }
+.community-content p:not(.subtitle) { margin-bottom: 30px; opacity: 0.8; }
+
+.community-content .btn-primary {
+    background-color: var(--white);
+    color: var(--primary-blue);
+}
+
+/* --- FOOTER --- */
+.site-footer {
+    background-color: #041434; /* Changed from var(--primary-blue) to Dark Navy */
+    color: var(--white);
+    padding: 60px 5% 20px 5%;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-brand { flex: 1; max-width: 300px; }
+.footer-logo { margin-bottom: 15px; }
+.footer-brand p { opacity: 0.8; margin-bottom: 20px; }
+
+.social-links a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,0.6); /* Adds the crisp white circular borders */
+    border-radius: 50%;
+    margin-right: 15px;
+    color: var(--white);
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--white);
+    color: #041434;
+}
+.footer-links {
+    flex: 2;
+    display: flex;
+    justify-content: space-around;
+}
+
+.link-column h4 { margin-bottom: 20px; font-size: 1.1rem; }
+.link-column ul { list-style: none; }
+.link-column ul li { margin-bottom: 10px; }
+.link-column ul a { opacity: 0.8; transition: opacity 0.3s; }
+.link-column ul a:hover { opacity: 1; text-decoration: underline; }
+
+.footer-middle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: 20px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Forces the items to stack with breathing room */
+}
+
+.contact-info p {
+    margin: 0;
+    opacity: 0.9;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.newsletter-form {
+    display: flex;
+    gap: 15px; 
+    margin-top: 15px;
+    align-items: center;
+}
+
+.newsletter input {
+    background-color: var(--primary-blue); 
+    color: var(--white);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px; 
+    outline: none;
+    width: 140px;
+    font-weight: 500;
+}
+
+.newsletter input::placeholder {
+    color: var(--white); 
+    opacity: 1;
+}
+
+.newsletter button {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%; 
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0; 
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between; /* Spreads the 3 elements evenly across the bar */
+    align-items: center;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    padding-top: 20px;
+}
+.bottom-links a { margin-left: 15px; }
+
+/* --- COMMUNITY WHITE CARD --- */
+.community-section {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 80px 5% 60px 5%;
+}
+
+.community-header {
+    margin-bottom: 40px;
+}
+
+.community-card {
+    background-color: var(--white);
+    color: #1a1a1a;
+    border-radius: 20px;
+    padding: 50px; /* Increased to make the card taller */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 900px; /* Reduced width to match the original proportions */
+    margin: 0 auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06); /* Much softer, lighter shadow */
+    gap: 40px;
+}
+
+.community-card-text {
+    flex: 1; 
+    text-align: left !important; 
+    padding-right: 20px;
+}
+
+.community-card-text p {
+    font-size: 0.95rem; 
+    line-height: 1.6;
+    margin-bottom: 30px; 
+    color: #555555;
+}
+
+.btn-dark {
+    background-color: #041434; /* Dark Navy Blue */
+    color: var(--white);
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-block;
+    transition: background 0.3s;
+}
+
+.btn-dark:hover {
+    background-color: var(--primary --dark-blue);
+}
+
+.community-card-image {
+    flex: 1.2;
+    display: flex;
+    justify-content: flex-end;
+}
+/* --- SMOOTH SCROLLING (Add to the very top of your CSS file) --- */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- SCROLL TO TOP BUTTON --- */
+.scroll-to-top {
+    position: flex; /* Keeps it locked in the corner of the screen */
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background-color: transparent rgba(255, 255, 255, 0.1); /* Slightly transparent white */
+    border: blueviolet rgba(255, 255, 255, 0.3);
+    color: var(--white);
+    border-radius: 50%; /* Makes it a perfect circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    z-index: 1000; /* Ensures it stays on top of all other elements */
+    transition: all 0.3s ease;
+}
+
+.scroll-to-top:hover {
+    background-color: var(--white);
+    color: #041434; /* Turns the arrow dark navy when hovered */
+    transform: translateY(-3px); /* Gives it a little floating 'bump' effect */
+}
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 992px) {
+    /* 1. Added the roadmap and ladder rows to your existing stacking rule */
+    .hero, .feature-row, .feature-row.reverse,
+    .roadmap-section .feature-row, 
+    .ladder-section .feature-row {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-content { padding-bottom: 20px; }
+    
+    /* ADD THESE 4 LINES FOR THE BENTO GRID ON MOBILE */
+    .bento-grid { grid-template-columns: 1fr; }
+    .bento-card.wide, .bento-card.narrow, .bento-card.full, .bento-card.half { grid-column: span 1; flex-direction: column; }
+    .card-content { max-width: 100%; margin-bottom: 20px; }
+    .bento-card img { position: relative; left: 0; right: 0; transform: none; bottom: 0; margin: 0 auto; max-height: 200px; }
+    /* ---------------------------------------------- */
+
+    /* 2. Added these two lines to shrink the layered phone image on mobile */
+    .image-stack { min-height: 300px; margin-top: 30px; }
+    .image-stack .fg-layer { max-width: 200px; }
+    /* ---------------------------------------------- */
+
+    .cards-container { flex-direction: column; }
+    
+    .footer-top { flex-direction: column; gap: 40px; }
+    .footer-links { justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer-middle { flex-direction: column; align-items: flex-start; gap: 30px; }
+
+    .community-card
+    .hero, .feature-row, .feature-row.reverse,
+    .roadmap-section .feature-row, 
+    .ladder-section .feature-row,
+    .community-card { /* <-- ADD THIS LINE */
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* Hide links on mobile, normally you'd add a hamburger menu */
+    .hero-content h1 { font-size: 2.5rem; }
+    .feature-text h2 { font-size: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; gap: 10px; }
+}
